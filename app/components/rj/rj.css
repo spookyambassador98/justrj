@@ -543,22 +543,29 @@ html:not(.rj-cursor) .cur-ring { display: none !important; }
 
 /* ---------- manifesto ---------- */
 .rj .manifesto {
-  min-height: 140vh;
-  padding: 30vh var(--gut) 20vh;
+  min-height: 110vh;
+  padding: 24vh var(--gut) 16vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 .mf-text {
   margin: 0;
-  max-width: 22ch;
+  max-width: 14ch;
   font-family: var(--f-display);
-  font-weight: 500;
-  font-size: clamp(30px, 5.4vw, 92px);
+  font-weight: 600;
+  font-size: clamp(38px, 7vw, 120px);
   line-height: 1.02;
   letter-spacing: -0.045em;
 }
 .mf-word { display: inline; }
+.mf-sub {
+  margin: 28px 0 0;
+  max-width: 36ch;
+  font-size: clamp(15px, 1.3vw, 19px);
+  line-height: 1.5;
+  color: var(--dim);
+}
 .mf-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 220px));

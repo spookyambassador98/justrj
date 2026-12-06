@@ -25,17 +25,16 @@ const AXES = [
   { key: "v", name: "Leverage", items: ["Cursor", "Claude"] },
 ];
 
-const MANIFESTO =
-  "I architect and ship production web products with Claude and Cursor — live demos, not slide decks. Auth, queues, scoring, realtime, failure paths — validated end to end.";
+const MANIFESTO = "Live demos, not slide decks.";
 
 type Chapter = { id: string; dim: number; label: string; scene: Partial<SceneState> };
 const CHAPTERS: Chapter[] = [
-  { id: "top", dim: 4, label: "Hopf fibration", scene: { hopf: 1, spread: 0, penta: 0, collapse: 0, hue: 0 } },
-  { id: "manifesto", dim: 4, label: "Linked circles", scene: { hopf: 1, spread: 0.18, penta: 0, collapse: 0, hue: 0.08 } },
-  { id: "work", dim: 3, label: "Rotating ring", scene: { hopf: 0.32, spread: 1, penta: 0, collapse: 0, hue: 0.18 } },
-  { id: "archive", dim: 2, label: "Redacted planes", scene: { hopf: 0.22, spread: 1.35, penta: 0, collapse: 0, hue: 0.42 } },
-  { id: "stack", dim: 5, label: "Penteract", scene: { hopf: 0, spread: 0.6, penta: 1, collapse: 0, hue: 0.6 } },
-  { id: "contact", dim: 0, label: "Singularity", scene: { hopf: 0.7, spread: 0, penta: 0.4, hue: 0.75 } },
+  { id: "top", dim: 4, label: "Neural field", scene: { net: 1, spread: 0, penta: 0, collapse: 0, hue: 0 } },
+  { id: "manifesto", dim: 4, label: "Synapses firing", scene: { net: 1, spread: 0.18, penta: 0, collapse: 0, hue: 0.08 } },
+  { id: "work", dim: 3, label: "Rotating ring", scene: { net: 0.32, spread: 1, penta: 0, collapse: 0, hue: 0.18 } },
+  { id: "archive", dim: 2, label: "Redacted planes", scene: { net: 0.22, spread: 1.35, penta: 0, collapse: 0, hue: 0.42 } },
+  { id: "stack", dim: 5, label: "Penteract", scene: { net: 0, spread: 0.6, penta: 1, collapse: 0, hue: 0.6 } },
+  { id: "contact", dim: 0, label: "Singularity", scene: { net: 0.7, spread: 0, penta: 0.4, hue: 0.75 } },
 ];
 
 function splitChars(text: string, cls = "ch") {
@@ -85,7 +84,7 @@ export function Experience() {
 
     try {
       sceneRef.current = new HyperScene(glRef.current!, { mobile, reduced: mq.matches });
-      sceneRef.current.target.hopf = 1;
+      sceneRef.current.target.net = 1;
     } catch {
       document.documentElement.classList.add("rj-nogl");
     }
@@ -401,7 +400,7 @@ export function Experience() {
             <span ref={dimNum}>4.00</span>
             <b>D</b>
           </span>
-          <span ref={dimLabel} className="dim-l">Hopf fibration</span>
+          <span ref={dimLabel} className="dim-l">Neural field</span>
         </div>
         <div className="dim-ticks">
           {CHAPTERS.map((c, i) => (
@@ -430,8 +429,7 @@ export function Experience() {
             </h1>
             <div className="hero-foot">
               <p className="hero-sub reveal">
-                Live production demos, not slide decks. 0→1 web products shipped with Claude &amp; Cursor —
-                auth, queues, scoring, realtime, validated end to end.
+                0→1 web products, shipped with Claude &amp; Cursor. Live, in production.
               </p>
               <div className="hero-ctas reveal">
                 <a href="#work" onClick={go("work")} className="btn btn-solid mag" data-cursor="dive">
@@ -444,7 +442,7 @@ export function Experience() {
             </div>
           </div>
           <div className="hero-meta reveal">
-            <span>Fig. 01 — S³ fibred into linked circles, rotated in 4D, projected to your screen</span>
+            <span>Fig. 01 — a live neural field. Move or tap to fire a neuron</span>
             <span className="scroll-cue">
               Scroll to unfold <i />
             </span>
@@ -461,6 +459,7 @@ export function Experience() {
               </span>
             ))}
           </p>
+          <p className="mf-sub up">Auth, queues, scoring, realtime — validated end to end.</p>
           <div className="mf-stats up">
             <div><b>05</b><span>systems live in production</span></div>
             <div><b>07</b><span>more under NDA</span></div>
@@ -510,10 +509,6 @@ export function Experience() {
               </div>
               <h3 className="wi-title">{cur.title}</h3>
               <p className="wi-hook">{cur.hook}</p>
-              <dl className="wi-pbr">
-                <div><dt>Problem</dt><dd>{cur.problem}</dd></div>
-                <div><dt>Build</dt><dd>{cur.build}</dd></div>
-              </dl>
               <ul className="wi-tech">
                 {cur.tech.map((t) => <li key={t}>{t}</li>)}
               </ul>
@@ -566,7 +561,7 @@ export function Experience() {
               ))}
             </div>
             <div className="archive-foot">
-              <p>Walkthroughs on request — real captures, real stack, no invented metrics.</p>
+              <p>Walkthroughs on request.</p>
               <div className="row">
                 <a className="btn btn-solid btn-sm mag" href={`mailto:${EMAIL}?subject=${encodeURIComponent("NDA walkthrough request")}`} data-cursor="write">
                   Request access
@@ -588,8 +583,7 @@ export function Experience() {
                 Five axes. <em className="serif">One</em> shape.
               </h2>
               <p className="stack-sub up">
-                A penteract has 32 vertices and 80 edges. Every edge here runs along one axis of how I ship — turn
-                any of them off and the shape collapses.
+                32 vertices, 80 edges. Each edge runs along one axis of how I ship.
               </p>
             </div>
             <ol className="axes">
@@ -627,8 +621,8 @@ export function Experience() {
           </div>
           <footer className="foot">
             <span>© {new Date().getFullYear()} {siteConfig.name} · {siteConfig.monogram}</span>
-            <span>Built with Claude &amp; Cursor · WebGL, 0D → 5D</span>
-            <a href="#top" onClick={go("top")}>Back to 4D ↑</a>
+            <span>Built with Claude &amp; Cursor</span>
+            <a href="#top" onClick={go("top")}>Back to top ↑</a>
           </footer>
         </section>
       </main>
