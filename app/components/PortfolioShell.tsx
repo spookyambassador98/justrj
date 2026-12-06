@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence } from "framer-motion";
 import { SignalLockIntro } from "./motion/SignalLockIntro";
 import { InstrumentCursor } from "./motion/InstrumentCursor";
@@ -11,12 +12,13 @@ import { RecruiterModeProvider } from "./RecruiterMode";
 import { HireStrip } from "./ui/HireStrip";
 import { SilentTracker } from "./SilentTracker";
 import { useLang } from "./LanguageProvider";
-import { markIntroReady } from "@/lib/motion/ready";
+import { markIntroReady, isIntroReady } from "@/lib/motion/ready";
 
 type Phase = "intro" | "app";
 
 function ShellInner({ children }: { children: React.ReactNode }) {
-  const [phase, setPhase] = useState<Phase>("intro");
+  // Arriving from the homepage (which has its own preloader) skips the intro.
+  const [phase, setPhase] = useState<Phase>(() => (isIntroReady() ? "app" : "intro"));
   const { lang } = useLang();
 
   const onIntroDone = useCallback(() => {
@@ -54,6 +56,16 @@ function ShellInner({ children }: { children: React.ReactNode }) {
 }
 
 export function PortfolioShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  // The homepage runs its own experience (preloader, WebGL stage, scroll engine).
+  if (pathname === "/") {
+    return (
+      <RecruiterModeProvider>
+        {children}
+        <SilentTracker />
+      </RecruiterModeProvider>
+    );
+  }
   return (
     <RecruiterModeProvider>
       <ShellInner>{children}</ShellInner>
