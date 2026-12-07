@@ -23,8 +23,19 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  let payload: Record<string, unknown>;
   try {
-    const payload = (await req.json()) as Record<string, unknown>;
+    // sendBeacon posts a Blob, so read text and parse it ourselves instead of
+    // relying on the Content-Type header.
+    const parsed = JSON.parse(await req.text()) as unknown;
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return json(req, { ok: false, error: "Invalid payload" }, 400);
+    }
+    payload = parsed as Record<string, unknown>;
+  } catch {
+    return json(req, { ok: false, error: "Invalid JSON" }, 400);
+  }
+  try {
     const fwd = req.headers.get("x-forwarded-for") || "";
     const ip = fwd.split(",")[0]?.trim() || req.headers.get("x-real-ip");
     const visitor = await ingestLoggerVisit(
@@ -52,7 +63,10 @@ export async function POST(req: NextRequest) {
       },
     );
     return json(req, { ok: true, id: visitor.id });
-  } catch {
-    return json(req, { ok: false }, 400);
+  } catch (err) {
+    // A storage failure is ours, not the visitor's: log it and answer 202 so
+    // the browser console stays clean.
+    console.error("[logger] could not store visit", err);
+    return json(req, { ok: false, stored: false }, 202);
   }
 }

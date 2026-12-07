@@ -795,7 +795,8 @@ html:not(.rj-cursor) .cur-ring { display: none !important; }
   place-items: center;
 }
 .fan-card {
-  --fw: clamp(170px, 17vw, 280px);
+  /* Cap by viewport height too, so the spread fan never climbs under the fixed HUD on short screens. */
+  --fw: min(clamp(170px, 17vw, 280px), 34vh);
   position: absolute;
   width: var(--fw);
   aspect-ratio: 3 / 4;
