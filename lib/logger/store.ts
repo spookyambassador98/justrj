@@ -30,7 +30,11 @@ export type LoggerVisitor = {
   events: LoggerEvent[];
 };
 
-const LOCAL_PATH = path.join(process.cwd(), "data", "rj-logger.json");
+// Vercel functions run on a read-only filesystem except /tmp, so writing into
+// the project's data/ folder there throws and the route used to answer 400.
+const LOCAL_PATH = process.env.VERCEL
+  ? path.join("/tmp", "rj-logger.json")
+  : path.join(process.cwd(), "data", "rj-logger.json");
 const BLOB_PATH = "rj-logger.json";
 const MAX_VISITORS = 500;
 const MAX_EVENTS = 160;
