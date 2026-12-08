@@ -879,7 +879,7 @@ function getUi(lang: Lang) {
     pageEyebrow: "Case studies",
     pageTitle: "Projects",
     pageSub:
-      "Three public levels, then the same catalog. Level 1 is Price Radar. Level 2 is Lotwire, Pulse and Freshrail. Level 3 is Middocs. Under NDA sits on this page.",
+      "Crowdplay first: a realtime live-game platform load-tested to 10,000 viewers. Then three public levels: Level 1 is Price Radar, Level 2 is Lotwire, Pulse and Freshrail, Level 3 is Middocs and Crowdplay. Under NDA sits on this page.",
     role: "Role",
     stack: "Stack",
     problem: "Problem",
