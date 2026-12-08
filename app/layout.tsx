@@ -88,6 +88,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: LANG_BOOT_SCRIPT }} />
       </head>
       <body className="font-sans antialiased">
+        <script src="https://pulse-collector-theta.vercel.app/t.js" async />
         <LanguageProvider>
           <PortfolioShell>{children}</PortfolioShell>
         </LanguageProvider>
