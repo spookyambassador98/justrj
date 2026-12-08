@@ -1,177 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <title>Rauf Pashabayli — Resume</title>
-  <style>
-    @page { size: letter; margin: 0.48in 0.52in; }
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: #fff;
-      color: #1a1a1a;
-      font-family: "Calibri", "Segoe UI", Arial, sans-serif;
-      font-size: 10.4pt;
-      line-height: 1.28;
-    }
-    .page {
-      width: 7.46in;
-      min-height: 10.04in;
-      display: grid;
-      grid-template-columns: 2.05in 1fr;
-      gap: 0.28in;
-    }
-    .kicker {
-      font-size: 8.2pt;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #444;
-      font-weight: 700;
-      margin: 0 0 0.28em;
-    }
-    .left .kicker { margin-top: 0.85em; }
-    .left .kicker:first-child { margin-top: 0; }
-    a { color: #1a1a1a; text-decoration: none; }
-    .name {
-      font-size: 26pt;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.05;
-      margin: 0;
-    }
-    .title {
-      font-size: 12pt;
-      font-weight: 600;
-      margin: 0.12em 0 0.55em;
-      color: #222;
-    }
-    .contact p, .skill, .edu {
-      margin: 0 0 0.22em;
-      font-size: 9.6pt;
-      line-height: 1.32;
-    }
-    .skill-group { margin-bottom: 0.45em; }
-    .skill-label { font-weight: 700; display: block; margin-bottom: 0.08em; }
-    .summary { margin: 0 0 0.7em; }
-    .job { margin-bottom: 0.62em; }
-    .job-head {
-      display: flex;
-      justify-content: space-between;
-      gap: 0.4em;
-      align-items: baseline;
-    }
-    .job-role { font-weight: 700; }
-    .job-org { font-style: italic; }
-    .job-dates { white-space: nowrap; font-size: 9.6pt; color: #333; }
-    .muted { color: #333; }
-    ul { margin: 0.22em 0 0; padding-left: 1.05em; }
-    li { margin: 0 0 0.18em; }
-    .subhead {
-      font-weight: 700;
-      margin: 0.38em 0 0.12em;
-      font-size: 10pt;
-    }
-    .rule {
-      border: 0;
-      border-top: 1.25px solid #222;
-      margin: 0 0 0.45em;
-    }
-  </style>
+<meta charset="utf-8">
+<title>Rauf Pashabayli — Resume</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", sans-serif; color: #1a1a1a; font-size: 9.2pt; line-height: 1.32; }
+  a { color: inherit; text-decoration: none; }
+  h1 { font-size: 23pt; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+  .title { color: #0b6e7a; font-weight: 600; font-size: 11pt; margin-top: 2px; }
+  .contact { font-size: 8.4pt; color: #444; margin-top: 5px; line-height: 1.55; }
+  .contact b { color: #1a1a1a; font-weight: 600; }
+  .contact .lk { color: #0b6e7a; font-weight: 600; }
+  .sep { color: #aaa; padding: 0 4px; }
+  h2 { font-size: 8.4pt; font-weight: 700; color: #0b6e7a; letter-spacing: 0.06em; text-transform: uppercase;
+       border-top: 1px solid #cfd8da; padding-top: 5px; margin-top: 7px; margin-bottom: 3px; }
+  h3 { font-size: 7.6pt; font-weight: 600; color: #666; letter-spacing: 0.05em; text-transform: uppercase; margin: 5px 0 2px; }
+  .proj { margin-bottom: 3px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .name { font-weight: 700; }
+  .tag { color: #666; font-weight: 400; }
+  .url { color: #0b6e7a; font-size: 8.2pt; font-weight: 600; white-space: nowrap; }
+  .date { color: #666; font-size: 8.4pt; white-space: nowrap; }
+  ul { padding-left: 13px; margin-top: 1px; }
+  li { margin-bottom: 1px; }
+  .skills { display: grid; grid-template-columns: 105px 1fr; row-gap: 2px; }
+  .skills div:nth-child(odd) { font-weight: 600; }
+  .hl { font-weight: 600; }
+</style>
 </head>
 <body>
-  <div class="page">
-    <aside class="left">
-      <p class="kicker">Contact</p>
-      <div class="contact">
-        <p>rauf.pashabayli@outlook.com</p>
-        <p>+1 (860) 863-1609</p>
-        <p>Farmington, CT 06032</p>
-        <p>Authorized to work in the US · No sponsorship</p>
-        <p><a href="https://www.linkedin.com/in/beyli/">linkedin.com/in/beyli</a></p>
-        <p><a href="https://justrj.vercel.app">justrj.vercel.app</a></p>
-      </div>
-
-      <p class="kicker">Skills</p>
-      <div class="skill-group">
-        <span class="skill-label">AI &amp; Build</span>
-        <span class="skill">Cursor, Claude, Playwright, prompt workflows, E2E validation</span>
-      </div>
-      <div class="skill-group">
-        <span class="skill-label">Frontend</span>
-        <span class="skill">React, Next.js, TypeScript, JavaScript, Tailwind CSS</span>
-      </div>
-      <div class="skill-group">
-        <span class="skill-label">Backend</span>
-        <span class="skill">Node.js, REST / JSON, Electron, Firebase, PostgreSQL, Prisma, Drizzle, Socket.IO</span>
-      </div>
-      <div class="skill-group">
-        <span class="skill-label">Ship &amp; Ops</span>
-        <span class="skill">Vercel, GitHub Actions, rapid prototyping, end-to-end ownership</span>
-      </div>
-
-      <p class="kicker">Education</p>
-      <div class="edu">
-        <strong>Bachelor’s degree</strong><br />
-        Azerbaijan State University of Languages<br />
-        2019
-      </div>
-    </aside>
-
-    <main>
-      <h1 class="name">Rauf Pashabayli</h1>
-      <p class="title">AI-Native Product Engineer</p>
-      <hr class="rule" />
-
-      <p class="kicker">Summary</p>
-      <p class="summary">
-        I architect and ship live web products with Claude and Cursor — workflow design, structured prompts, and validation of auth, queues, scoring, and failure handling on the deployed product.
-        Three public systems are at justrj.vercel.app: Price Radar, Pulse, and Middocs. Further shipped work is under NDA and shown in the interview.
-        Shipped 0→1 in days. Stack: TypeScript, Next.js, React, Node, Electron, Firebase, PostgreSQL, Playwright.
-      </p>
-
-      <p class="kicker">Experience</p>
-
-      <div class="job">
-        <div class="job-head">
-          <div>
-            <span class="job-role">Independent Product Engineer</span>
-            <span class="muted"> · Self-employed</span>
-          </div>
-          <span class="job-dates">Jan 2026 – Present</span>
-        </div>
-        <p class="muted" style="margin:0.12em 0 0">Solo owner from architecture through deploy, using Cursor and Claude. Public links below are live and testable.</p>
-
-        <p class="subhead">Live</p>
-        <ul>
-          <li><strong>Price Radar</strong> — Paste a product URL; scrape the live price, store the history, and alert when it crosses the floor. Node, Playwright, Prisma, PostgreSQL · <a href="https://price-tracker-psi-red.vercel.app">price-tracker-psi-red.vercel.app</a></li>
-          <li><strong>Pulse</strong> — Windows instrument: a live map of TCP on this machine (Npcap), and a control that drops one destination at the OS. Electron, Next.js · <a href="https://pulse-beryl-one.vercel.app">pulse-beryl-one.vercel.app</a></li>
-          <li><strong>Middocs</strong> — Realtime collab editor: two accounts, one Y.Doc, live cursors. React, Yjs, Socket.IO, Redis, PostgreSQL · <a href="https://frontend-mauve-psi-fk8zi9x14v.vercel.app">frontend-mauve-psi-fk8zi9x14v.vercel.app</a></li>
-        </ul>
-
-        <p class="subhead">Under NDA — shown in the interview</p>
-        <ul>
-          <li><strong>Hire Desk</strong> — Job-hunt ops console: multi-source ingest, scoring, daily queue. Next.js, Firebase.</li>
-          <li><strong>Lead Desk</strong> — Lead ops: parsers, score, operator console. Next.js, Firebase, Playwright.</li>
-          <li><strong>FOAMCORE</strong> — B2B portal: 4 role dashboards, RFQ, realtime updates. Next.js, Firebase, Drizzle, PostgreSQL.</li>
-          <li><strong>Orbital C2</strong> — Real-time 3D satellite command dashboard, 6 screens. React, Three.js, Node.js, Socket.IO.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-head">
-          <div>
-            <span class="job-role">Sterile Processing Technician</span>
-            <span class="muted"> · St. Francis Hospital · Hartford, CT</span>
-          </div>
-          <span class="job-dates">May 2025 – Present</span>
-        </div>
-        <ul>
-          <li>Ensured sterilization protocols, equipment compliance, and inventory management in a high-volume clinical environment.</li>
-          <li>Coordinated with clinical staff to optimize workflow and maintain safety standards under strict process requirements.</li>
-        </ul>
-      </div>
-    </main>
+  <h1>Rauf Pashabayli</h1>
+  <div class="title">Full Stack Engineer · AI-native</div>
+  <div class="contact">
+    Farmington, CT<span class="sep">·</span><b>Open to relocation (Bay Area)</b><span class="sep">·</span>US work authorized, no sponsorship needed<span class="sep">·</span>linkedin.com/in/beyli<br>
+    rauf.pashabayli@outlook.com<span class="sep">·</span>+1 (860) 863-1609<span class="sep">·</span><span class="lk">github.com/spookyambassador98</span><span class="sep">·</span><span class="lk">justrj.vercel.app</span>
   </div>
+
+  <h2>Summary</h2>
+  <p>Full stack engineer who builds with AI coding agents every day. I own the whole loop: spec, architecture, data model,
+  deploy, load testing and end-to-end validation on the live product, and I direct Claude Code and Cursor to write the code.
+  Since January 2026 I have shipped <span class="hl">10 products solo</span>, including
+  <span class="hl">Crowdplay, a realtime live-challenge platform load-tested to 10,000 concurrent viewers</span>
+  and a realtime collaborative editor. Fast 0→1 and full ownership.</p>
+
+  <h2>Selected work — all live</h2>
+  <h3>Live, realtime &amp; game</h3>
+  <div class="proj">
+    <div class="row"><div><span class="name">Crowdplay</span> <span class="tag">— live game shows for a crowd of thousands</span></div><a class="url" href="https://crowdplay-zeta.vercel.app">crowdplay-zeta.vercel.app</a></div>
+    <p>A host starts a round and every viewer plays at the same moment. Three show formats: Last One Standing (reflex elimination,
+    fastest half advance), Crowd vs Host (crowd votes steer one runner) and The Million Button (last finger holding wins).
+    Server-authoritative timing over WebSockets, live top-10 leaderboard with exact rank per answer (Fenwick tree),
+    XP, streaks, achievements and a Stripe test-mode shop. <span class="hl">k6 load test: 10,000 viewers, 50,000/50,000 answers acked,
+    0 errors, leaderboard p95 453 ms; largest run 18,000 viewers on one process.</span> Next.js, Node, ws, SQLite, three.js.</p>
+  </div>
+  <div class="proj">
+    <div class="row"><div><span class="name">Middocs</span> <span class="tag">— realtime collaborative editor</span></div><a class="url" href="https://middocs.vercel.app">middocs.vercel.app</a></div>
+    <p>Mini Google Docs: Yjs CRDT over Socket.IO with live cursors; Redis adapter plus a cross-process Yjs bus so documents
+    stay consistent across multiple Node instances; Postgres persistence; offline edits via IndexedDB; optional zero-knowledge
+    encryption (AES-256-GCM).</p>
+  </div>
+
+  <h3>Scraping &amp; systems</h3>
+  <div class="proj">
+    <div class="row"><div><span class="name">Price Radar</span> <span class="tag">— marketplace price tracker</span></div><a class="url" href="https://price-tracker-psi-red.vercel.app">price-tracker-psi-red.vercel.app</a></div>
+    <p>Universal price extractor (JSON-LD / Open Graph / heuristics) with a Playwright fallback; hourly cron re-checks,
+    Postgres price history via Prisma, and email + Web Push alerts when a price drops below the user's floor.</p>
+  </div>
+  <div class="proj">
+    <div class="row"><div><span class="name">Pulse</span> <span class="tag">— Windows network instrument</span></div><a class="url" href="https://pulse-beryl-one.vercel.app">pulse-beryl-one.vercel.app</a></div>
+    <p>Electron + Npcap desktop app: live map of the machine's TCP connections with reverse DNS and owning process; one click
+    cuts a destination at the OS level (firewall rule, TCP reset, blackhole route). Installer and in-app updates via GitHub Releases.</p>
+  </div>
+  <p><span class="name">Also shipped:</span> Freshrail (job-board harvest + fit scoring, freshrail-pi.vercel.app) · Hire Desk (scored daily apply queue, Firebase) ·
+  Lead Desk (lead harvest + scoring console) · FOAMCORE (B2B RFQ → production portal, 4 role workspaces, Drizzle/Postgres) ·
+  Lotwire (scheduled deal-feed harvest) · Cursor Scope (flight recorder for Cursor agent sessions).</p>
+
+  <h2>Experience</h2>
+  <div class="proj">
+    <div class="row"><div><span class="name">Independent Product Engineer</span> <span class="tag">· Self-employed, remote</span></div><span class="date">Jan 2026 – Present</span></div>
+    <ul>
+      <li>Designed, built and deployed 10 web and desktop products end to end as sole owner, using Claude Code and Cursor for implementation.</li>
+      <li>Working loop: write the spec and data model → build with AI → load-test and validate auth, queues, scoring and failure paths end to end (k6, Playwright) on the deployed product → iterate the same day.</li>
+    </ul>
+  </div>
+  <div class="proj">
+    <div class="row"><div><span class="name">Sterile Processing Technician</span> <span class="tag">· St. Francis Hospital, Hartford, CT</span></div><span class="date">May 2025 – Present</span></div>
+    <ul>
+      <li>Zero-error process work in a high-volume hospital: sterilization protocols, equipment compliance and instrument inventory for surgical teams, under strict turnaround and safety standards.</li>
+    </ul>
+  </div>
+
+  <h2>Skills</h2>
+  <div class="skills">
+    <div>AI-native build</div><div>Claude Code, Claude, Cursor, spec-driven prompting, Playwright E2E, k6 load testing</div>
+    <div>Realtime</div><div>WebSockets (ws), Socket.IO, Yjs (CRDT), Redis pub/sub, live leaderboards</div>
+    <div>Frontend</div><div>React, Next.js, TypeScript, Tailwind CSS, Three.js</div>
+    <div>Backend &amp; data</div><div>Node.js, Express, REST, PostgreSQL (Prisma, Drizzle, Neon), SQLite, Firebase, Redis, Stripe, web scraping</div>
+    <div>Ship</div><div>Vercel, Render, GitHub Actions, Docker, Electron</div>
+  </div>
+
+  <h2>Education</h2>
+  <div class="row"><div><span class="name">Bachelor's degree</span> <span class="tag">· Azerbaijan State University of Languages · Languages: English, Russian</span></div><span class="date">2019</span></div>
 </body>
 </html>

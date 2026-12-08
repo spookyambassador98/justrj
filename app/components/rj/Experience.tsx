@@ -461,7 +461,7 @@ export function Experience() {
           </p>
           <p className="mf-sub up">Auth, queues, scoring, realtime — validated end to end.</p>
           <div className="mf-stats up">
-            <div><b>05</b><span>systems live in production</span></div>
+            <div><b>06</b><span>systems live in production</span></div>
             <div><b>07</b><span>more under NDA</span></div>
             <div><b>&lt;24h</b><span>reply time</span></div>
           </div>
@@ -473,7 +473,7 @@ export function Experience() {
             <div className="work-head">
               <p className="label">01 — Live current</p>
               <h2 className="h2">
-                Five systems, <em className="serif">running</em> right now
+                Six systems, <em className="serif">running</em> right now
               </h2>
             </div>
             <div className="orbit-stage">

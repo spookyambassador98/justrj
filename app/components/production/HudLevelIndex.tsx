@@ -21,6 +21,7 @@ export const PROJECT_LEVEL: Record<string, LevelKey> = {
   pulse: "l2",
   freshrail: "l2",
   middocs: "l3",
+  crowdplay: "l3",
 };
 
 const LEVEL_ORDER: Record<LevelKey, number> = {
@@ -40,10 +41,12 @@ export const levelNumber = (id: string): number | null => {
 export const isPublicProject = (id: string) => levelOf(id) !== "nda";
 
 /** Public portfolio cases in ascending level order (1 → 3). */
+/** Shown first on /projects regardless of level (the case built for the current application). */
+const PINNED_FIRST = new Set(["crowdplay"]);
+
 export function sortByLevel<T extends { id: string }>(items: T[]): T[] {
-  return [...items].sort(
-    (a, b) => LEVEL_ORDER[levelOf(a.id)] - LEVEL_ORDER[levelOf(b.id)]
-  );
+  const rank = (id: string) => (PINNED_FIRST.has(id) ? 0 : LEVEL_ORDER[levelOf(id)]);
+  return [...items].sort((a, b) => rank(a.id) - rank(b.id));
 }
 
 const curtainEase = [0.16, 1, 0.3, 1] as const;

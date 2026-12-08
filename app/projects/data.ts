@@ -55,7 +55,7 @@ export function shot(
 
 /** Public level cases — EN captures used for every language. */
 export function shotEn(
-  folder: "price-radar" | "middocs" | "pulse" | "freshrail" | "lotwire",
+  folder: "crowdplay" | "price-radar" | "middocs" | "pulse" | "freshrail" | "lotwire",
   name: string
 ): Shot {
   const src = `/showcase-images/${folder}/en/${name}`;
@@ -102,6 +102,133 @@ export function LList(
 }
 
 export const projectsData: Project[] = [
+  {
+    id: "crowdplay",
+    index: "00",
+    title: { en: "Crowdplay", ru: "Crowdplay", uk: "Crowdplay" },
+    accent: { en: "Live game shows", ru: "Живые игровые шоу", uk: "Живі ігрові шоу" },
+    nav: { en: "Crowdplay", ru: "Crowdplay", uk: "Crowdplay" },
+    hook: {
+      en: "One host, thousands of thumbs. Every viewer plays the same second, and the leaderboard moves live. Load-tested to 10,000 concurrent viewers.",
+      ru: "Один ведущий, тысячи игроков. Все жмут в одну секунду, лидерборд двигается вживую. Нагрузочный тест: 10 000 зрителей одновременно.",
+      uk: "Один ведучий, тисячі гравців. Усі тиснуть в одну секунду, лідерборд рухається наживо. Навантажувальний тест: 10 000 глядачів одночасно.",
+    },
+    role: {
+      en: "Product · Realtime live game",
+      ru: "Продукт · realtime-игра в прямом эфире",
+      uk: "Продукт · realtime-гра в прямому ефірі",
+    },
+    year: "2026",
+    tech: ["Next.js", "Node", "WebSockets", "SQLite", "three.js", "Stripe (test)", "k6"],
+    glow: "radial-gradient(ellipse 90% 75% at 48% 30%, rgba(212, 255, 58, 0.08) 0%, rgba(30, 20, 40, 0.04) 42%, transparent 72%)",
+    image: shotEn("crowdplay", "hero-viewport.png"),
+    imageCaption: {
+      en: "Landing — one host, a million thumbs",
+      ru: "Лендинг — один ведущий, миллион пальцев",
+      uk: "Лендинг — один ведучий, мільйон пальців",
+    },
+    link: "https://crowdplay-zeta.vercel.app",
+    problem: {
+      en: "A live show where everyone plays at once means a traffic spike every few seconds, and a leaderboard that has to stay honest under it.",
+      ru: "Живое шоу, где играют все сразу, — это пик трафика каждые несколько секунд и лидерборд, который должен оставаться честным под нагрузкой.",
+      uk: "Живе шоу, де грають усі одразу, — це пік трафіку кожні кілька секунд і лідерборд, який має лишатися чесним під навантаженням.",
+    },
+    build: {
+      en: "Node + ws with server-authoritative timing, a Fenwick tree for exact rank in every answer ack, a top-10 broadcast capped at 10×/s, SQLite in WAL mode with batched writes.",
+      ru: "Node + ws, время считает сервер, дерево Фенвика даёт точное место в каждом ответе, топ-10 рассылается не чаще 10 раз в секунду, SQLite в WAL с пакетной записью.",
+      uk: "Node + ws, час рахує сервер, дерево Фенвіка дає точне місце в кожній відповіді, топ-10 розсилається не частіше 10 разів на секунду, SQLite у WAL з пакетним записом.",
+    },
+    result: {
+      en: "k6: 10,000 viewers, 50,000 of 50,000 answers acked, 0 socket errors, leaderboard p95 453 ms. Largest run: 18,000 viewers on one process.",
+      ru: "k6: 10 000 зрителей, 50 000 из 50 000 ответов подтверждены, 0 ошибок сокетов, лидерборд p95 453 мс. Самый большой прогон: 18 000 зрителей на одном процессе.",
+      uk: "k6: 10 000 глядачів, 50 000 із 50 000 відповідей підтверджено, 0 помилок сокетів, лідерборд p95 453 мс. Найбільший прогін: 18 000 глядачів на одному процесі.",
+    },
+    overview: {
+      en: [
+        "Three show formats: Last One Standing (reflex elimination, the fastest half go on), Crowd vs Host (the crowd votes to steer one runner past the host's walls) and The Million Button (let go and you are out).",
+        "Around the shows: guest accounts with XP, streaks and achievements, a host console with QR join, and a rewards shop on Stripe Checkout in test mode only.",
+      ],
+      ru: [
+        "Три формата шоу: «Последний выживший» (выбывание на реакцию, дальше идёт быстрейшая половина), «Толпа против ведущего» (толпа голосует и ведёт бегуна мимо стен ведущего) и «Кнопка за миллион» (отпустил — выбыл).",
+        "Вокруг шоу: гостевые аккаунты с XP, сериями и достижениями, пульт ведущего с QR-входом и магазин наград на Stripe Checkout только в тестовом режиме.",
+      ],
+    },
+    features: [
+      {
+        id: "hero",
+        title: { en: "The live room", ru: "Живая комната", uk: "Жива кімната" },
+        body: {
+          en: "A public room runs on autopilot with simulated players marked (sim), so a visitor always lands in a game.",
+          ru: "Публичная комната работает на автопилоте с симулированными игроками (sim), так что посетитель всегда попадает в игру.",
+          uk: "Публічна кімната працює на автопілоті з симульованими гравцями (sim), тож відвідувач завжди потрапляє в гру.",
+        },
+        image: shotEn("crowdplay", "hero-viewport.png"),
+        caption: { en: "Landing", ru: "Лендинг", uk: "Лендинг" },
+      },
+      {
+        id: "survive",
+        title: { en: "Last One Standing", ru: "Последний выживший", uk: "Останній, хто вистояв" },
+        body: {
+          en: "A thousand in, half go dark every stage. Early, wrong or late is out; the server stamps every tap.",
+          ru: "Тысяча на старте, половина гаснет каждый этап. Рано, неверно или поздно — выбыл; каждое нажатие отмечает сервер.",
+          uk: "Тисяча на старті, половина гасне щоетапу. Зарано, неправильно чи запізно — вибув; кожне натискання позначає сервер.",
+        },
+        image: shotEn("crowdplay", "survive-viewport.png"),
+        caption: { en: "Elimination arena", ru: "Арена выбывания", uk: "Арена вибування" },
+      },
+      {
+        id: "crowd",
+        title: { en: "Crowd vs Host", ru: "Толпа против ведущего", uk: "Натовп проти ведучого" },
+        body: {
+          en: "Every viewer votes left, stay or right on each beat; the plurality move steers one runner past the host's walls.",
+          ru: "Каждый зритель голосует влево, прямо или вправо на каждый такт; ход большинства ведёт бегуна мимо стен ведущего.",
+          uk: "Кожен глядач голосує ліворуч, прямо чи праворуч на кожен такт; хід більшості веде бігуна повз стіни ведучого.",
+        },
+        image: shotEn("crowdplay", "crowd-viewport.png"),
+        caption: { en: "Everyone steers one runner", ru: "Все ведут одного бегуна", uk: "Усі ведуть одного бігуна" },
+      },
+      {
+        id: "hold",
+        title: { en: "The Million Button", ru: "Кнопка за миллион", uk: "Кнопка за мільйон" },
+        body: {
+          en: "Press and hold. Bait buttons, fake countdowns and an earthquake try to make you let go. Last finger wins.",
+          ru: "Зажми и держи. Кнопки-приманки, фальшивые отсчёты и землетрясение пытаются заставить отпустить. Побеждает последний палец.",
+          uk: "Затисни й тримай. Кнопки-приманки, фальшиві відліки та землетрус намагаються змусити відпустити. Перемагає останній палець.",
+        },
+        image: shotEn("crowdplay", "hold-viewport.png"),
+        caption: { en: "Last finger wins", ru: "Побеждает последний палец", uk: "Перемагає останній палець" },
+      },
+      {
+        id: "play",
+        title: { en: "Play screen", ru: "Экран игры", uk: "Екран гри" },
+        body: {
+          en: "Pick a game, play with the room, and watch the live top-10 update as answers land.",
+          ru: "Выбери игру, играй с комнатой и смотри, как живой топ-10 обновляется по мере ответов.",
+          uk: "Обери гру, грай із кімнатою й дивись, як живий топ-10 оновлюється з кожною відповіддю.",
+        },
+        image: shotEn("crowdplay", "play-viewport.png"),
+        caption: { en: "Game picker + live leaderboard", ru: "Выбор игры + живой лидерборд", uk: "Вибір гри + живий лідерборд" },
+      },
+      {
+        id: "build",
+        title: { en: "Measured, not promised", ru: "Измерено, а не обещано", uk: "Виміряно, а не обіцяно" },
+        body: {
+          en: "Every number on the site comes from committed k6 and Playwright runs, with the method next to it.",
+          ru: "Каждая цифра на сайте взята из закоммиченных прогонов k6 и Playwright, рядом описан метод.",
+          uk: "Кожна цифра на сайті взята із закомічених прогонів k6 і Playwright, поруч описано метод.",
+        },
+        image: shotEn("crowdplay", "build-viewport.png"),
+        caption: { en: "Build notes", ru: "Как это сделано", uk: "Як це зроблено" },
+      },
+    ],
+    architecture: {
+      en: "Next.js 16 on Vercel + one long-lived Node 22 process on Render (ws, node:sqlite, Stripe SDK). Leaderboard frames are fanned out on a fixed tick with a 50k frames/s budget.",
+      ru: "Next.js 16 на Vercel + один долгоживущий процесс Node 22 на Render (ws, node:sqlite, Stripe SDK). Кадры лидерборда рассылаются по фиксированному тику с бюджетом 50 тыс. кадров/с.",
+    },
+    code: `// one tick, every viewer
+answer → fenwick.rank() → ack(rank)
+tick(100ms) → broadcast(top10)`,
+  },
   {
     id: "price_radar",
     index: "01",
